@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "2500_cold": {
+      "A_ms": 6786.9,
+      "B_ms": 6662.9,
+      "delta_pct": -1.83,
+      "lt_searched": false
+    },
+    "8192_cold": {
+      "A_ms": 10606.6,
+      "B_ms": 10427.5,
+      "delta_pct": -1.69,
+      "lt_searched": false
+    },
+    "20480_cold": {
+      "A_ms": 17965.8,
+      "B_ms": 17205.0,
+      "delta_pct": -4.23,
+      "lt_searched": false
+    }
+  },
+  "arm": {
+    "on": [
+      "DS4_VEC4_POST",
+      "DS4_WOA_CONTIG",
+      "DS4_HC_MIX_FUSED",
+      "DS4_O_F16_FUSED",
+      "DS4_LT_F16",
+      "DS4_Q_F16",
+      "DS4_SH_F16"
+    ],
+    "rows": {
+      "2500_cold": {
+        "prefill_ms": 6662.9,
+        "prefill_tps": 375.21,
+        "disk_mb": null,
+        "lt_searched": false
+      },
+      "8192_cold": {
+        "prefill_ms": 10427.5,
+        "prefill_tps": 785.61,
+        "disk_mb": null,
+        "lt_searched": false
+      },
+      "20480_cold": {
+        "prefill_ms": 17205.0,
+        "prefill_tps": 1190.35,
+        "disk_mb": null,
+        "lt_searched": false
+      }
+    }
+  }
+}

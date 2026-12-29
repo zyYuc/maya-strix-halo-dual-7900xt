@@ -1,0 +1,9 @@
+{
+  "ref_ppl": 6.1006,
+  "cur_ppl": 6.1038,
+  "delta_ppl_pct": 0.053,
+  "top1_match_pct": 96.0,
+  "mean_kl": 0.006284,
+  "tokens": 1024,
+  "elapsed_s": 55.02
+}

@@ -1,0 +1,264 @@
+{
+  "versions": [
+    "orig_70725c61",
+    "now_ca3a7dcd"
+  ],
+  "labels": {
+    "orig_70725c61": "12-17 初始原版 (70725c61 + ROCm 7.2.4)",
+    "now_ca3a7dcd": "12-27 今日最新线上版 (ca3a7dcd + ROCm 10.2.0)"
+  },
+  "generated_at": "2026-12-27 23:52:49",
+  "prefill": {
+    "4k_cold": {
+      "orig_70725c61": {
+        "prefill_ms": 10178.8,
+        "prefill_tps": 402.4,
+        "disk_gb": 26.27
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 9018.5,
+        "prefill_tps": 454.18,
+        "disk_gb": 26.01
+      },
+      "speed_pct": 12.87
+    },
+    "4k_warm": {
+      "orig_70725c61": {
+        "prefill_ms": 8518.7,
+        "prefill_tps": 480.82,
+        "disk_gb": 19.83
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 8408.7,
+        "prefill_tps": 487.11,
+        "disk_gb": 21.78
+      },
+      "speed_pct": 1.31
+    },
+    "8k_cold": {
+      "orig_70725c61": {
+        "prefill_ms": 11818.4,
+        "prefill_tps": 693.16,
+        "disk_gb": 26.18
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 11585.7,
+        "prefill_tps": 707.08,
+        "disk_gb": 26.56
+      },
+      "speed_pct": 2.01
+    },
+    "8k_warm": {
+      "orig_70725c61": {
+        "prefill_ms": 10263.8,
+        "prefill_tps": 798.14,
+        "disk_gb": 22.87
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 10153.6,
+        "prefill_tps": 806.81,
+        "disk_gb": 22.7
+      },
+      "speed_pct": 1.09
+    },
+    "20k_cold": {
+      "orig_70725c61": {
+        "prefill_ms": 21276.2,
+        "prefill_tps": 962.58,
+        "disk_gb": 42.56
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 18401.2,
+        "prefill_tps": 1112.97,
+        "disk_gb": 37.79
+      },
+      "speed_pct": 15.62
+    },
+    "20k_warm": {
+      "orig_70725c61": {
+        "prefill_ms": 20134.6,
+        "prefill_tps": 1017.15,
+        "disk_gb": 42.44
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 18161.5,
+        "prefill_tps": 1127.66,
+        "disk_gb": 37.09
+      },
+      "speed_pct": 10.86
+    },
+    "60k_cold": {
+      "orig_70725c61": {
+        "prefill_ms": 45723.1,
+        "prefill_tps": 1343.74,
+        "disk_gb": 79.13
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 41119.4,
+        "prefill_tps": 1494.19,
+        "disk_gb": 66.39
+      },
+      "speed_pct": 11.2
+    },
+    "60k_warm": {
+      "orig_70725c61": {
+        "prefill_ms": 44757.1,
+        "prefill_tps": 1372.74,
+        "disk_gb": 78.94
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 40961.2,
+        "prefill_tps": 1499.96,
+        "disk_gb": 60.18
+      },
+      "speed_pct": 9.27
+    }
+  },
+  "followups": {
+    "followup_4": {
+      "orig_70725c61": {
+        "prefill_ms": 104.2,
+        "ttft_ms": 104.91,
+        "ok": "0/3"
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 95.9,
+        "ttft_ms": 96.8,
+        "ok": "0/3"
+      },
+      "time_pct": -7.97
+    },
+    "followup_88": {
+      "orig_70725c61": {
+        "prefill_ms": 951.03,
+        "ttft_ms": 951.59,
+        "ok": "0/3"
+      },
+      "now_ca3a7dcd": {
+        "prefill_ms": 578.7,
+        "ttft_ms": 579.59,
+        "ok": "0/3"
+      },
+      "time_pct": -39.15
+    }
+  },
+  "decode": {
+    "4k_sample_128": {
+      "orig_70725c61": {
+        "decode_tps": 121.39,
+        "accept_rate": 0.906,
+        "ms_per_round": 138.09
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 120.19,
+        "accept_rate": 0.839,
+        "ms_per_round": 152.7
+      },
+      "speed_pct": -0.99
+    },
+    "4k_cold": {
+      "orig_70725c61": {
+        "decode_tps": 107.79,
+        "accept_rate": 0.9667,
+        "ms_per_round": 169.64
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 118.31,
+        "accept_rate": 1.0,
+        "ms_per_round": 216.38
+      },
+      "speed_pct": 9.76
+    },
+    "4k_warm": {
+      "orig_70725c61": {
+        "decode_tps": 176.75,
+        "accept_rate": 0.936,
+        "ms_per_round": 362.1
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 169.76,
+        "accept_rate": 1.0,
+        "ms_per_round": null
+      },
+      "speed_pct": -3.95
+    },
+    "8k_cold": {
+      "orig_70725c61": {
+        "decode_tps": 43.51,
+        "accept_rate": 0.5862,
+        "ms_per_round": 52.53
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 40.51,
+        "accept_rate": 0.5862,
+        "ms_per_round": 56.43
+      },
+      "speed_pct": -6.89
+    },
+    "8k_warm": {
+      "orig_70725c61": {
+        "decode_tps": 66.78,
+        "accept_rate": 0.6207,
+        "ms_per_round": 39.93
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 51.53,
+        "accept_rate": 0.5161,
+        "ms_per_round": 41.4
+      },
+      "speed_pct": -22.84
+    },
+    "20k_cold": {
+      "orig_70725c61": {
+        "decode_tps": 54.16,
+        "accept_rate": 0.7692,
+        "ms_per_round": 59.08
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 54.37,
+        "accept_rate": 0.6786,
+        "ms_per_round": 49.05
+      },
+      "speed_pct": 0.39
+    },
+    "20k_warm": {
+      "orig_70725c61": {
+        "decode_tps": 60.04,
+        "accept_rate": 0.7143,
+        "ms_per_round": 48.45
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 65.13,
+        "accept_rate": 0.6452,
+        "ms_per_round": 44.66
+      },
+      "speed_pct": 8.48
+    },
+    "60k_cold": {
+      "orig_70725c61": {
+        "decode_tps": 62.7,
+        "accept_rate": 0.913,
+        "ms_per_round": 51.04
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 85.11,
+        "accept_rate": 0.9167,
+        "ms_per_round": 41.78
+      },
+      "speed_pct": 35.74
+    },
+    "60k_warm": {
+      "orig_70725c61": {
+        "decode_tps": 69.78,
+        "accept_rate": 0.875,
+        "ms_per_round": 45.86
+      },
+      "now_ca3a7dcd": {
+        "decode_tps": 95.35,
+        "accept_rate": 0.913,
+        "ms_per_round": 33.56
+      },
+      "speed_pct": 36.64
+    }
+  }
+}
