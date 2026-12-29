@@ -1,0 +1,23 @@
+# Example snippet for /etc/default/grub.d/99-strix-halo.cfg
+# Replace GRUB_DEFAULT with your pinned kernel entry (do NOT copy someone else's disk UUID).
+# After editing, run: sudo update-grub && sudo reboot
+#
+# Also remove any duplicate crashkernel= parameters if unused (reclaims ~2.25 GiB RAM).
+
+GRUB_CMDLINE_LINUX_DEFAULT="amd_pstate=active amd_iommu=off amdgpu.gttsize=126976 ttm.pages_limit=32505856 ttm.page_pool_size=32505856 pcie_aspm.policy=performance pcie_port_pm=off amdgpu.aspm=0 amdgpu.runpm=0 snd_hda_intel.power_save=0 snd_hda_intel.power_save_controller=N amdgpu.ppfeaturemask=0xfff7ffff"
+
+# Parameter notes:
+#   amd_pstate=active                   Enable AMD P-State EPP scaling (used with CPU 3.6 GHz + balance_power)
+#   amd_iommu=off                       Avoid IOMMU overhead on unified-memory / multi-GPU transfers
+#   amdgpu.gttsize=126976               Expose ~124 GiB GTT pool to Radeon 8060S (128 GB physical RAM)
+#   ttm.pages_limit=32505856            32505856 * 4 KiB = 124 GiB TTM limit
+#   ttm.page_pool_size=32505856         Match TTM page pool size (drain via strix-drain-ttm-pool between restarts)
+#   pcie_aspm.policy=performance        Take control from BIOS and disable ASPM L1 (pcie_aspm=off leaves BIOS L1 enabled)
+#   pcie_port_pm=off                    Disable PCIe port runtime suspend
+#   amdgpu.aspm=0 amdgpu.runpm=0        Disable amdgpu ASPM and runtime PM
+#   snd_hda_intel.power_save=0          Prevent GPU HDMI audio D3hot -> D0 wake on marginal OCuLink links
+#   snd_hda_intel.power_save_controller=N
+#   amdgpu.ppfeaturemask=0xfff7ffff     Unlock OD clock/voltage and custom fan curve controls on RX 7900 XT
+
+# Companion file: /etc/modprobe.d/99-amdgpu-hda-nosleep.conf
+# options snd_hda_intel power_save=0 power_save_controller=N

@@ -4,7 +4,7 @@
 
 **DeepSeek-V4.1-Flash-1214（512K 上下文）在 128 GB 迷你主机 + 双 OCuLink RX 7900 XT 上的配置配方与实测基准**
 
-[简体中文](README.md) | [English](README_EN.md) · [基准明细](docs/BENCHMARKS.md) · [适用边界记录](docs/DEAD-ENDS.md) · [源码分支](https://github.com/zyYuc/project-maya/tree/strix-halo-xt)
+[简体中文](README.md) | [English](README_EN.md) · [基准明细](docs/BENCHMARKS.md) · [硬件与 OCuLink 指南](docs/HARDWARE-SETUP.md) · [适用边界记录](docs/DEAD-ENDS.md) · [源码分支](https://github.com/zyYuc/project-maya/tree/strix-halo-xt)
 
 ![ROCm](https://img.shields.io/badge/ROCm-10.2.0-ED1C24?style=flat-square&logo=amd&logoColor=white)
 ![Prefill](https://img.shields.io/badge/120K%20Prefill-1%2C724%20tok%2Fs-2E6F6B?style=flat-square)
@@ -79,14 +79,18 @@
 
 ## 硬件与软件环境
 
-| 部件 | 规格 |
+详见 [`docs/HARDWARE-SETUP.md`](docs/HARDWARE-SETUP.md)（含精确 SubID、OCuLink 5 大排障、GRUB 参数、EC 风扇控制与导热换料实测）。
+
+| 部件 | 规格与连接方式 |
 |---|---|
-| 主机 / CPU | FEVM FAEX1 · AMD Ryzen AI Max+ 395（16C/32T，`3.6 GHz + balance_power`） |
-| 统一内存 | 128 GB LPDDR5x（实测带宽 ~229 GB/s，无 Swap / zram） |
-| 双独显（TP2） | 2 × RX 7900 XT 20 GB（`gfx1100`，独立 OCuLink PCIe 4.0 ×4，~7.2 GB/s，无 Switch），常驻 ~2,480 热专家 |
+| 主机 / CPU | **FEVM FAEX1**（BIOS `V1.06`）· AMD Ryzen AI Max+ 395（16C/32T，`3.6 GHz + balance_power`） |
+| 统一内存 | 128 GB LPDDR5x（可见 `124 GiB`，实测带宽 ~229 GB/s，无 Swap / zram） |
+| 独显 0（`card0`） | **瀚铠（Vastarmor）RX 7900 XT 20 GB**（`1efe:001d`，`257 W`）← 侧面原生 OCuLink（`00:02.5`）+ **铭凡 DEG1** |
+| 独显 1（`card1`） | **蓝宝石（Sapphire）RX 7900 XT 20 GB**（`1da2:471e`，`265 W`）← 底盖 M.2 转接（`00:03.1`）+ **ADT-K43SG** |
 | 核显辅助池 | Radeon 8060S（`gfx1151`，DPM `auto`），常驻 110 GB 辅助池 |
-| 存储 / 模型 | 1 TB NVMe · `DeepSeek-V4.1-Flash-1214 EXL3-2.5-derisked`（`--mmap-experts on`） |
-| 系统 / ROCm | Ubuntu 26.04.1 LTS（内核 `7.0.0`）· ROCm `10.2.0` |
+| 电源 / 存储 | 1200W 外置 ATX 电源（独立 8-pin 线）· WD/SanDisk **PC SN740 1 TB NVMe**（`00:03.2`） |
+| 模型 | `DeepSeek-V4.1-Flash-1214 EXL3-2.5-derisked`（`--mmap-experts on`） |
+| 系统 / 驱动 | Ubuntu 26.04.1 LTS · Linux **`7.0.0-38-generic`**（主线 `amdgpu`）· `libdrm 2.4.134` · `Mesa 26.2.4` · **ROCm `10.2.0`**（HIP `7.17` / LLVM `24`） |
 
 ---
 
@@ -107,14 +111,18 @@
 ## 仓库结构
 
 ```text
-config/server.template.json         # 启动参数与全量 env 脱敏模板
-host-policy/strix-host-policy.sh    # FEVM FAEX1 + 双 RX 7900 XT 功耗与风扇策略
-scripts/render_charts.py            # 从 JSON 重绘 3 张 SVG 图表
-scripts/push-maya-fork.sh           # 源码分支推送前隐私扫描脚本
-docs/BENCHMARKS.md                  # 测试口径与原始长文数据表
-docs/DEAD-ENDS.md                   # 本机无增益方向与适用边界
-docs/benchmark-*.svg                # 基准矢量图
-bench/                              # 8 份原始实测 JSON
+config/server.template.json             # 启动参数与全量 env 脱敏模板
+host-policy/strix-host-policy.sh        # FEVM FAEX1 + 双 RX 7900 XT 功耗与风扇策略
+host-policy/faex1-oculink-lock.sh       # OCuLink PCIe 4.0/3.0 锁定与 ASPM/声卡防休眠脚本
+host-policy/faex1-oculink-lock.service  # OCuLink 锁定开机自启 systemd 模板
+host-policy/99-strix-halo.grub.example  # GRUB 启动参数与 modprobe 示例模板
+scripts/render_charts.py                # 从 JSON 重绘 3 张 SVG 图表
+scripts/push-maya-fork.sh               # 源码分支推送前隐私扫描脚本
+docs/HARDWARE-SETUP.md                  # 硬件型号、驱动栈、OCuLink 排障与温控指南（英文：HARDWARE-SETUP_EN.md）
+docs/BENCHMARKS.md                      # 测试口径与原始长文数据表
+docs/DEAD-ENDS.md                       # 本机无增益方向与适用边界
+docs/benchmark-*.svg                    # 基准矢量图
+bench/                                  # 8 份原始实测 JSON
 ```
 
 重绘图表：

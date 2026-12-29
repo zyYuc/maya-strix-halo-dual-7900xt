@@ -4,7 +4,7 @@
 
 **Configuration recipe & benchmarks for DeepSeek-V4.1-Flash-1214 (512K) on a 128 GB mini-PC + dual OCuLink RX 7900 XT**
 
-[简体中文](README.md) | [English](README_EN.md) · [Full Benchmarks](docs/BENCHMARKS.md) · [Scope & Notes](docs/DEAD-ENDS.md) · [Engine Fork](https://github.com/zyYuc/project-maya/tree/strix-halo-xt)
+[简体中文](README.md) | [English](README_EN.md) · [Full Benchmarks](docs/BENCHMARKS.md) · [Hardware & OCuLink Guide](docs/HARDWARE-SETUP_EN.md) · [Scope & Notes](docs/DEAD-ENDS.md) · [Engine Fork](https://github.com/zyYuc/project-maya/tree/strix-halo-xt)
 
 ![ROCm](https://img.shields.io/badge/ROCm-10.2.0-ED1C24?style=flat-square&logo=amd&logoColor=white)
 ![Prefill](https://img.shields.io/badge/120K%20Prefill-1%2C724%20tok%2Fs-2E6F6B?style=flat-square)
@@ -77,13 +77,13 @@ Same `ROCm 10.2.0` binary. Speed: 3 domains × 512 tokens (`T=0`). Quality: 4 do
 
 ## Hardware & Key Components
 
-- **Host**: FEVM FAEX1 · Ryzen AI Max+ 395 (16C/32T, `3.6 GHz + balance_power`, `90W / 88°C` cap → `-8.1°C` CPU, `+81 MHz` 8060S, `-20W` power) · 128 GB LPDDR5x (~229 GB/s)
-- **GPUs**: 2× RX 7900 XT 20 GB (`gfx1100`, independent OCuLink PCIe 4.0 ×4, `-60 mV` undervolt) + Radeon 8060S (`gfx1151`, 110 GB helper pool)
+- **Host & OS**: FEVM FAEX1 (BIOS `V1.06`) · Ryzen AI Max+ 395 (`3.6 GHz + balance_power`, `90W / 88°C`) · 128 GB LPDDR5x (~229 GB/s) · Ubuntu 26.04.1 LTS / Linux **`7.0.0-38-generic`** (in-tree `amdgpu`, `libdrm 2.4.134`, `Mesa 26.2.4`) · **ROCm `10.2.0`** (HIP `7.17` / LLVM `24`)
+- **GPUs, Docks & PSU**: `card0` **Vastarmor RX 7900 XT 20 GB** (`1efe:001d`, `257 W`) via side native OCuLink (`00:02.5`) + **Minisforum DEG1**; `card1` **Sapphire RX 7900 XT 20 GB** (`1da2:471e`, `265 W`) via bottom M.2-to-OCuLink (`00:03.1`) + **ADT-K43SG**; **1200W ATX PSU** (separate 8-pin cables); **Radeon 8060S** (110 GB helper pool); **PC SN740 1 TB NVMe** (`00:03.2`)
 - **Heterogeneous dispatch & settle**: `DS4_HELPER=2` (110 GB 8060S pool), `DS4_AR2=2`, `DS4_SETTLE_POOL=1`, and DSpark speculative decoding.
 - **V2 kernels & batching**: `PREROT_DOWN`, `FUSED_MOE_ACC`, `EXL3_WIN_PREROT`, `LIGHT_BATCH` (60K prefill `-5.94%`, 20K `-4.60%`).
 - **Off-pool CPU & sliced IO**: `DS4_PROMPT_CPU_LIGHT=4` (`-23.5%` short follow-ups), `DS4_READ_SLICE=1` (`-10%` 8K reads, `KL=0`).
 - **Prefill & decode tuning**: `FAST7` (20K `-4.23%`, `KL 0.0063`), `Turbo 2.0 b6_p4` (`+12.9%` weighted, `ΔPPL +0.030%`), `DS4_SHORT_MARK=1` (`-21.9%` restore, `KL=0`), `DS4_MK_SPLIT_SAMPLE=1`.
-- **Files**: [`config/server.template.json`](config/server.template.json) · [`host-policy/strix-host-policy.sh`](host-policy/strix-host-policy.sh) · [`docs/DEAD-ENDS.md`](docs/DEAD-ENDS.md) · [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
+- **Files**: [`config/server.template.json`](config/server.template.json) · [`host-policy/strix-host-policy.sh`](host-policy/strix-host-policy.sh) · [`host-policy/faex1-oculink-lock.sh`](host-policy/faex1-oculink-lock.sh) · [`host-policy/99-strix-halo.grub.example`](host-policy/99-strix-halo.grub.example) · [`docs/HARDWARE-SETUP_EN.md`](docs/HARDWARE-SETUP_EN.md) · [`docs/DEAD-ENDS.md`](docs/DEAD-ENDS.md) · [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
 
 ### Upstream PRs ([`mw00/project-maya`](https://github.com/mw00/project-maya))
 
