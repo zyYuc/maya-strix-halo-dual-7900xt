@@ -412,7 +412,7 @@ def main() -> None:
             ladder_key="ladder_standard_noturbo",
             prompts_key="prompts_standard",
             settle_key="std_settle_wait_s",
-            ref_line_note="说明：基于 Project Maya 引擎与社区贡献的 8060S 辅助池 / 空闲预热（DS4_SETTLE_POOL）机制，全程零 KV 缓存复用（reused=0）",
+            ref_line_note="口径：循环工程模板（five-phrase 风格）· 8060S 辅助池 + DS4_SETTLE_POOL · 零 KV 缓存复用（reused=0）",
             footnote_extra="口径说明：本图使用带递增编号的重复工程模板（高度复用专家工作集，120K 暖态 1,724 / 104.5 tok/s）；真实代码库极限压测见 benchmark-real-code.svg。",
         ),
         encoding="utf-8",

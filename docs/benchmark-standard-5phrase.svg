@@ -107,7 +107,7 @@ text{font-family:-apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft Ya
 <text class="tick" x="806.1" y="740" text-anchor="middle">60K</text>
 <line class="grid" x1="988.9" y1="496" x2="988.9" y2="720"/>
 <text class="tick" x="988.9" y="740" text-anchor="middle">120K</text>
-<text class="val-sub" x="54" y="484">说明：基于 Project Maya 引擎与社区贡献的 8060S 辅助池 / 空闲预热（DS4_SETTLE_POOL）机制，全程零 KV 缓存复用（reused=0）</text>
+<text class="val-sub" x="54" y="484">口径：循环工程模板（five-phrase 风格）· 8060S 辅助池 + DS4_SETTLE_POOL · 零 KV 缓存复用（reused=0）</text>
 <path d="M150.8 610.0 L274.8 564.8 L516.4 549.3 L806.1 548.3 L988.9 554.9" fill="none" stroke="#3B5B8A" stroke-width="2.8"/>
 <path d="M150.8 567.4 L274.8 550.8 L516.4 553.3 L806.1 563.1 L988.9 552.8" fill="none" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
 <circle cx="150.8" cy="610.0" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
