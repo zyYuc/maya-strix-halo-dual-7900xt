@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 828" role="img" aria-label="DeepSeek-V4.1-Flash-1214 standard five-phrase context scaling">
+<style>
+text{font-family:-apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;fill:#2C2A27;}
+.title{font-size:23.5px;font-weight:700;letter-spacing:-0.2px;}
+.sub{font-size:12.8px;fill:#6E685F;}
+.panel{font-size:16px;font-weight:700;fill:#2C2A27;}
+.tick{font-size:12px;fill:#6E685F;}
+.legend{font-size:12.4px;fill:#2C2A27;}
+.val{font-size:11.6px;font-weight:700;}
+.val-sub{font-size:10.0px;fill:#6E685F;}
+.grid{stroke:#E5DFD5;stroke-width:1;stroke-dasharray:3 4;}
+.axis{stroke:#C9C0B4;stroke-width:1.2;}
+</style>
+<rect width="1140" height="828" rx="14" fill="#FAF8F4" stroke="#E6E0D6" stroke-width="1.2"/>
+<text x="46" y="45" class="title">DeepSeek-V4.1-Flash-1214 合成标准长文测速（Standard 5-Phrase）</text>
+<text x="46" y="70" class="sub">Ryzen AI Max+ 395（128 GB）+ 2× RX 7900 XT 20 GB（OCuLink）+ 8060S 辅助池 · ROCm 10.2.0 · EXL3 2.5 bpw · thinking off · temp=0</text>
+<text x="46" y="92" class="sub">合成标准中英工程模板循环长文，对标社区 five-phrase 口径（8-gram 0.038–0.179）· 5 暗号检索：冷 5/5 · 暖 5/5 全中 · 无损基准（reused=0）</text>
+<rect x="34" y="114" width="1072" height="304" rx="10" fill="#FFFFFF" stroke="#E6E0D6" stroke-width="1"/>
+<text x="54" y="142" class="panel">读题速度 Prefill（tok/s，越高越好 · 附读盘 GB）</text>
+<line x1="654" y1="137" x2="686" y2="137" stroke="#3B5B8A" stroke-width="2.8"/>
+<text x="694" y="141" class="legend">冷态（清页缓存首读）</text>
+<line x1="852" y1="137" x2="884" y2="137" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
+<text x="892" y="141" class="legend">暖态（空闲 20s 后重读）</text>
+<line class="grid" x1="92" y1="384.0" x2="1054" y2="384.0"/>
+<text class="tick" x="82" y="388.0" text-anchor="end">0</text>
+<line class="grid" x1="92" y1="336.0" x2="1054" y2="336.0"/>
+<text class="tick" x="82" y="340.0" text-anchor="end">500</text>
+<line class="grid" x1="92" y1="288.0" x2="1054" y2="288.0"/>
+<text class="tick" x="82" y="292.0" text-anchor="end">1000</text>
+<line class="grid" x1="92" y1="240.0" x2="1054" y2="240.0"/>
+<text class="tick" x="82" y="244.0" text-anchor="end">1500</text>
+<line class="grid" x1="92" y1="192.0" x2="1054" y2="192.0"/>
+<text class="tick" x="82" y="196.0" text-anchor="end">2000</text>
+<line class="axis" x1="92" y1="384" x2="1054" y2="384"/>
+<line class="grid" x1="150.8" y1="168" x2="150.8" y2="384"/>
+<text class="tick" x="150.8" y="403" text-anchor="middle">5K</text>
+<line class="grid" x1="274.8" y1="168" x2="274.8" y2="384"/>
+<text class="tick" x="274.8" y="403" text-anchor="middle">8K</text>
+<line class="grid" x1="516.4" y1="168" x2="516.4" y2="384"/>
+<text class="tick" x="516.4" y="403" text-anchor="middle">20K</text>
+<line class="grid" x1="806.1" y1="168" x2="806.1" y2="384"/>
+<text class="tick" x="806.1" y="403" text-anchor="middle">60K</text>
+<line class="grid" x1="988.9" y1="168" x2="988.9" y2="384"/>
+<text class="tick" x="988.9" y="403" text-anchor="middle">120K</text>
+<path d="M150.8 328.4 L274.8 298.7 L516.4 255.9 L806.1 219.7 L988.9 219.5" fill="none" stroke="#3B5B8A" stroke-width="2.8"/>
+<path d="M150.8 317.7 L274.8 292.7 L516.4 255.1 L806.1 219.5 L988.9 218.5" fill="none" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
+<circle cx="150.8" cy="328.4" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="150.8" cy="317.7" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="150.8" y="295.7" text-anchor="middle" fill="#2E6F6B">690</text>
+<text class="val-sub" x="150.8" y="307.7" text-anchor="middle">暖 · 19G</text>
+<text class="val" x="150.8" y="346.4" text-anchor="middle" fill="#3B5B8A">580</text>
+<text class="val-sub" x="150.8" y="358.4" text-anchor="middle">冷 · 26G</text>
+<circle cx="274.8" cy="298.7" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="274.8" cy="292.7" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="274.8" y="270.7" text-anchor="middle" fill="#2E6F6B">951</text>
+<text class="val-sub" x="274.8" y="282.7" text-anchor="middle">暖 · 18G</text>
+<text class="val" x="274.8" y="318.7" text-anchor="middle" fill="#3B5B8A">889</text>
+<text class="val-sub" x="274.8" y="330.7" text-anchor="middle">冷 · 22G</text>
+<circle cx="516.4" cy="255.9" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="516.4" cy="255.1" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="516.4" y="233.1" text-anchor="middle" fill="#2E6F6B">1343</text>
+<text class="val-sub" x="516.4" y="245.1" text-anchor="middle">暖 · 25G</text>
+<text class="val" x="516.4" y="281.1" text-anchor="middle" fill="#3B5B8A">1335</text>
+<text class="val-sub" x="516.4" y="293.1" text-anchor="middle">冷 · 25G</text>
+<circle cx="806.1" cy="219.7" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="806.1" cy="219.5" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="806.1" y="197.5" text-anchor="middle" fill="#2E6F6B">1713</text>
+<text class="val-sub" x="806.1" y="209.5" text-anchor="middle">暖 · 36G</text>
+<text class="val" x="806.1" y="245.5" text-anchor="middle" fill="#3B5B8A">1712</text>
+<text class="val-sub" x="806.1" y="257.5" text-anchor="middle">冷 · 40G</text>
+<circle cx="988.9" cy="219.5" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="988.9" cy="218.5" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="988.9" y="196.5" text-anchor="middle" fill="#2E6F6B">1724</text>
+<text class="val-sub" x="988.9" y="208.5" text-anchor="middle">暖 · 35G</text>
+<text class="val" x="988.9" y="244.5" text-anchor="middle" fill="#3B5B8A">1713</text>
+<text class="val-sub" x="988.9" y="256.5" text-anchor="middle">冷 · 33G</text>
+<rect x="34" y="436" width="1072" height="328" rx="10" fill="#FFFFFF" stroke="#E6E0D6" stroke-width="1"/>
+<text x="54" y="464" class="panel">吐字速度 Decode（tok/s，256 tok · 附每轮耗时）</text>
+<line x1="654" y1="459" x2="686" y2="459" stroke="#3B5B8A" stroke-width="2.8"/>
+<text x="694" y="463" class="legend">冷态（首轮）</text>
+<line x1="852" y1="459" x2="884" y2="459" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
+<text x="892" y="463" class="legend">暖态（空闲 20s 后）</text>
+<line class="grid" x1="92" y1="720.0" x2="1054" y2="720.0"/>
+<text class="tick" x="82" y="724.0" text-anchor="end">0</text>
+<line class="grid" x1="92" y1="688.0" x2="1054" y2="688.0"/>
+<text class="tick" x="82" y="692.0" text-anchor="end">20</text>
+<line class="grid" x1="92" y1="656.0" x2="1054" y2="656.0"/>
+<text class="tick" x="82" y="660.0" text-anchor="end">40</text>
+<line class="grid" x1="92" y1="624.0" x2="1054" y2="624.0"/>
+<text class="tick" x="82" y="628.0" text-anchor="end">60</text>
+<line class="grid" x1="92" y1="592.0" x2="1054" y2="592.0"/>
+<text class="tick" x="82" y="596.0" text-anchor="end">80</text>
+<line class="grid" x1="92" y1="560.0" x2="1054" y2="560.0"/>
+<text class="tick" x="82" y="564.0" text-anchor="end">100</text>
+<line class="grid" x1="92" y1="528.0" x2="1054" y2="528.0"/>
+<text class="tick" x="82" y="532.0" text-anchor="end">120</text>
+<line class="grid" x1="92" y1="496.0" x2="1054" y2="496.0"/>
+<text class="tick" x="82" y="500.0" text-anchor="end">140</text>
+<line class="axis" x1="92" y1="720" x2="1054" y2="720"/>
+<line class="grid" x1="150.8" y1="496" x2="150.8" y2="720"/>
+<text class="tick" x="150.8" y="740" text-anchor="middle">5K</text>
+<line class="grid" x1="274.8" y1="496" x2="274.8" y2="720"/>
+<text class="tick" x="274.8" y="740" text-anchor="middle">8K</text>
+<line class="grid" x1="516.4" y1="496" x2="516.4" y2="720"/>
+<text class="tick" x="516.4" y="740" text-anchor="middle">20K</text>
+<line class="grid" x1="806.1" y1="496" x2="806.1" y2="720"/>
+<text class="tick" x="806.1" y="740" text-anchor="middle">60K</text>
+<line class="grid" x1="988.9" y1="496" x2="988.9" y2="720"/>
+<text class="tick" x="988.9" y="740" text-anchor="middle">120K</text>
+<text class="val-sub" x="54" y="484">社区公开参考（不同权重/双卡）：five-phrase 128K Prefill 1,528–1,623 · Decode 24.2–55.0 tok/s（双 7900 XTX 2.9 bpw）</text>
+<path d="M150.8 610.0 L274.8 564.8 L516.4 549.3 L806.1 548.3 L988.9 554.9" fill="none" stroke="#3B5B8A" stroke-width="2.8"/>
+<path d="M150.8 567.4 L274.8 550.8 L516.4 553.3 L806.1 563.1 L988.9 552.8" fill="none" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
+<circle cx="150.8" cy="610.0" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="150.8" cy="567.4" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="150.8" y="545.4" text-anchor="middle" fill="#2E6F6B">95.4</text>
+<text class="val-sub" x="150.8" y="557.4" text-anchor="middle">暖 · 36.8ms</text>
+<text class="val" x="150.8" y="628.0" text-anchor="middle" fill="#3B5B8A">68.7</text>
+<text class="val-sub" x="150.8" y="640.0" text-anchor="middle">冷 · 55.6ms</text>
+<circle cx="274.8" cy="564.8" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="274.8" cy="550.8" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="274.8" y="528.8" text-anchor="middle" fill="#2E6F6B">105.8</text>
+<text class="val-sub" x="274.8" y="540.8" text-anchor="middle">暖 · 34.1ms</text>
+<text class="val" x="274.8" y="582.8" text-anchor="middle" fill="#3B5B8A">97.0</text>
+<text class="val-sub" x="274.8" y="594.8" text-anchor="middle">冷 · 37.2ms</text>
+<circle cx="516.4" cy="549.3" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="516.4" cy="553.3" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="516.4" y="527.3" text-anchor="middle" fill="#3B5B8A">106.7</text>
+<text class="val-sub" x="516.4" y="539.3" text-anchor="middle">冷 · 34.3ms</text>
+<text class="val" x="516.4" y="575.3" text-anchor="middle" fill="#2E6F6B">104.2</text>
+<text class="val-sub" x="516.4" y="587.3" text-anchor="middle">暖 · 32.8ms</text>
+<circle cx="806.1" cy="548.3" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="806.1" cy="563.1" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="806.1" y="526.3" text-anchor="middle" fill="#3B5B8A">107.3</text>
+<text class="val-sub" x="806.1" y="538.3" text-anchor="middle">冷 · 36.7ms</text>
+<text class="val" x="806.1" y="581.1" text-anchor="middle" fill="#2E6F6B">98.1</text>
+<text class="val-sub" x="806.1" y="593.1" text-anchor="middle">暖 · 37.3ms</text>
+<circle cx="988.9" cy="554.9" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
+<circle cx="988.9" cy="552.8" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
+<text class="val" x="988.9" y="530.8" text-anchor="middle" fill="#2E6F6B">104.5</text>
+<text class="val-sub" x="988.9" y="542.8" text-anchor="middle">暖 · 35.0ms</text>
+<text class="val" x="988.9" y="578.8" text-anchor="middle" fill="#3B5B8A">103.2</text>
+<text class="val-sub" x="988.9" y="590.8" text-anchor="middle">冷 · 35.4ms</text>
+<text x="46" y="793" class="sub">注：横轴为对数刻度；冷态指清空 Linux 页缓存后首读；暖态指同提示词空闲等待 20s（触发热点专家搬运进显存与 8060S 池）后带 cold=1 全量重读，非 KV 缓存复用。</text>
+<text x="46" y="814" class="sub">口径说明：本图使用带递增编号的重复工程模板（高度复用专家工作集，120K 暖态 1,724 / 104.5 tok/s）；真实代码库极限压测见 benchmark-real-code.svg。</text>
+</svg>
