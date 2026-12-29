@@ -17,17 +17,17 @@
 
 Reproducible Project Maya (`ROCm 10.2.0`) configuration, dual-corpus benchmarks, and host power policy for **FEVM FAEX1 (Ryzen AI Max+ 395, 128 GB LPDDR5x) + 2× RX 7900 XT 20 GB (OCuLink PCIe 4.0 ×4) + Radeon 8060S (110 GB helper pool)** running **DeepSeek-V4.1-Flash-1214 EXL3-2.5 bpw**.
 
-- **Standard repeating long-context (`five-phrase` style, 8-gram uniq `0.038–0.179`)**: **`1,724 tok/s`** prefill / **`104.5 tok/s`** decode at 120K (`no_turbo`, `reused=0`); **`107.3 tok/s`** cold decode at 60K
+- **Standard repeating long-context (8-gram uniq `0.038–0.179`)**: **`1,724 tok/s`** prefill / **`104.5 tok/s`** decode at 120K (`no_turbo`, `reused=0`); **`107.3 tok/s`** cold decode at 60K
 - **High-uniqueness real codebase (8-gram uniq `0.940–0.979`)**: **`1,504–1,522 tok/s`** prefill / **`84–86 tok/s`** decode at 120K while streaming **32,795 experts (107–112 GB)** from NVMe
 - **Recall & quality**: **50/50** multi-needle runs at **5/5**; **Turbo 2.0 `b6_p4`** gains **`+12.9%`** decode (`ΔPPL +0.030%`, `Mean KL 0.0040`); **`b3_p2`** gains **`+25.4%`** (`+37.8%` on `zh_reason`)
 
 ---
 
-## 1. Standard Repeating Long-Context (5-Phrase Style)
+## 1. Standard Long-Context Benchmark (5K–120K)
 
 Repeating numbered engineering blocks (token 8-gram uniqueness `0.038–0.179`), `reused=0`, 5 random checkpoints at `5% / 25% / 50% / 75% / 95%`. Tested on `maya-ds4 @ 5c7e2934`, ROCm `10.2.0`, `thinking off`, `temperature=0`. Raw data: [`bench/showcase-20261229.json`](bench/showcase-20261229.json).
 
-![DeepSeek-V4.1-Flash-1214 standard five-phrase benchmark](docs/benchmark-standard-5phrase.svg)
+![DeepSeek-V4.1-Flash-1214 standard long-context benchmark](docs/benchmark-standard-long.svg)
 
 | Context (tokens) | Cold Prefill (tok/s) | Warm Prefill (tok/s) | Disk Read C/W (GB) | Cold Decode (tok/s) | Warm Decode (tok/s) | 5-Needle (C/W) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -79,8 +79,10 @@ Same `ROCm 10.2.0` binary. Speed: 3 domains × 512 tokens (`T=0`). Quality: 4 do
 
 - **Host**: FEVM FAEX1 · Ryzen AI Max+ 395 (16C/32T, `3.6 GHz + balance_power`, `90W / 88°C` cap → `-8.1°C` CPU, `+81 MHz` 8060S, `-20W` power) · 128 GB LPDDR5x (~229 GB/s)
 - **GPUs**: 2× RX 7900 XT 20 GB (`gfx1100`, independent OCuLink PCIe 4.0 ×4, `-60 mV` undervolt) + Radeon 8060S (`gfx1151`, 110 GB helper pool)
-- **Upstream / community foundations**: `DS4_HELPER=2`, `DS4_AR2=2`, `DS4_SETTLE_POOL=1`, DSpark, Turbo 1.0 / 2.0.
-- **Local patches & tuning**: V2 quad (`PREROT_DOWN`, `FUSED_MOE_ACC`, `EXL3_WIN_PREROT`, `LIGHT_BATCH`) · `DS4_PROMPT_CPU_LIGHT=4` (`-23.5%` short follow-ups) · `DS4_READ_SLICE=1` (`-10%` 8K reads, `KL=0`) · `FAST7` · `DS4_SHORT_MARK=1` (`-21.9%` restore, `KL=0`).
+- **Heterogeneous dispatch & settle**: `DS4_HELPER=2` (110 GB 8060S pool), `DS4_AR2=2`, `DS4_SETTLE_POOL=1`, and DSpark speculative decoding.
+- **V2 kernels & batching**: `PREROT_DOWN`, `FUSED_MOE_ACC`, `EXL3_WIN_PREROT`, `LIGHT_BATCH` (60K prefill `-5.94%`, 20K `-4.60%`).
+- **Off-pool CPU & sliced IO**: `DS4_PROMPT_CPU_LIGHT=4` (`-23.5%` short follow-ups), `DS4_READ_SLICE=1` (`-10%` 8K reads, `KL=0`).
+- **Prefill & decode tuning**: `FAST7` (20K `-4.23%`, `KL 0.0063`), `Turbo 2.0 b6_p4` (`+12.9%` weighted, `ΔPPL +0.030%`), `DS4_SHORT_MARK=1` (`-21.9%` restore, `KL=0`), `DS4_MK_SPLIT_SAMPLE=1`.
 - **Files**: [`config/server.template.json`](config/server.template.json) · [`host-policy/strix-host-policy.sh`](host-policy/strix-host-policy.sh) · [`docs/DEAD-ENDS.md`](docs/DEAD-ENDS.md) · [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
 
 ### Upstream PRs ([`mw00/project-maya`](https://github.com/mw00/project-maya))
@@ -92,6 +94,6 @@ Same `ROCm 10.2.0` binary. Speed: 3 domains × 512 tokens (`T=0`). Quality: 4 do
 
 ## License & Credits
 
-- Configs, scripts, benchmark JSONs, and docs in this repository are released under the **MIT License**.
-- Engine fork is based on [`mw00/project-maya`](https://github.com/mw00/project-maya) (root and `src/ds4/` under MIT; `src/qwen4moe/` under its upstream license terms).
-- Credits to the `mw00/project-maya` maintainer and contributors, especially [`pepuscz/strix-halo-llm`](https://github.com/pepuscz/strix-halo-llm) (`DS4_HELPER`, `DS4_AR2`, `DS4_SETTLE_POOL`, and dual-corpus benchmarking practices), as well as the DeepSeek team, EXL3 quant authors, and ROCm / TheRock community.
+- Configs, scripts, benchmark data, and docs are released under the **MIT License**.
+- Engine fork is based on [`mw00/project-maya`](https://github.com/mw00/project-maya) (root and `src/ds4/` under MIT; see upstream terms for `src/qwen4moe/`).
+- Thanks to the `mw00/project-maya` maintainers and community contributors (including [`pepuscz/strix-halo-llm`](https://github.com/pepuscz/strix-halo-llm)), as well as the DeepSeek and ROCm communities.

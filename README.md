@@ -17,17 +17,17 @@
 
 本仓库基于 **Project Maya**（`ROCm 10.2.0`），记录 **FEVM FAEX1（Ryzen AI Max+ 395 / 128 GB LPDDR5x）+ 2 × RX 7900 XT 20 GB（OCuLink PCIe 4.0 ×4）+ Radeon 8060S（110 GB 辅助池）** 运行 **DeepSeek-V4.1-Flash-1214 EXL3-2.5 bpw** 的可复现配置、双口径基准测试与宿主机策略。
 
-- **合成标准长文（`five-phrase` 风格，8-gram 唯一度 `0.038–0.179`）**：120K 无损暖态 **`1,724 tok/s`** Prefill / **`104.5 tok/s`** Decode；60K 冷态 Decode **`107.3 tok/s`**
+- **标准长文（循环模板，8-gram 唯一度 `0.038–0.179`）**：120K 无损暖态 **`1,724 tok/s`** Prefill / **`104.5 tok/s`** Decode；60K 冷态 Decode **`107.3 tok/s`**
 - **高唯一度真实代码库（8-gram 唯一度 `0.940–0.979`）**：120K 单轮搬运 **32,795 个专家（读盘 107–112 GB）**，维持 **`1,504–1,522 tok/s`** Prefill / **`84–86 tok/s`** Decode
 - **精度与质量指标**：**50/50 轮**五暗号检索全部命中；**Turbo 2.0 均衡档（`b6_p4`）** 三域加权 **`+12.9%`**，`ΔPPL = +0.030%`、`Mean KL = 0.0040`；**狂飙档（`b3_p2`）** 加权 **`+25.4%`**（`zh_reason` **`+37.8%`**）
 
 ---
 
-## 1. 合成标准长文基准（Standard 5-Phrase）
+## 1. 标准长文基准（5K–120K）
 
 使用带递增编号的循环工程模板（token 8-gram 唯一度 `0.038–0.179`），强制 `reused=0`，每档在 `5% / 25% / 50% / 75% / 95%` 埋入 5 个随机暗号。测试环境：`maya-ds4 @ 5c7e2934`、ROCm `10.2.0`、`thinking off`、`temperature=0`。原始数据见 [`bench/showcase-20261229.json`](bench/showcase-20261229.json)。
 
-![DeepSeek-V4.1-Flash-1214 合成标准长文 5K-120K 冷暖测速](docs/benchmark-standard-5phrase.svg)
+![DeepSeek-V4.1-Flash-1214 标准长文 5K-120K 冷暖测速](docs/benchmark-standard-long.svg)
 
 | 上下文（tokens） | 冷态 Prefill (tok/s) | 暖态 Prefill (tok/s) | 读盘 冷/暖 (GB) | 冷态 Decode (tok/s) | 暖态 Decode (tok/s) | 五暗号命中（冷/暖） |
 |---|---:|---:|---:|---:|---:|---:|
@@ -92,11 +92,11 @@
 
 ## 关键优化项
 
-- **上游与社区基石**：`DS4_HELPER=2`（8060S 辅助池）、`DS4_AR2=2`、`DS4_SETTLE_POOL=1`、DSpark 投机解码、Turbo 1.0 / 2.0 机制。
+- **异构调度与空闲预热**：`DS4_HELPER=2`（8060S 110 GB 辅助池）、`DS4_AR2=2`、`DS4_SETTLE_POOL=1` 与 DSpark 投机解码。
 - **V2 算子组合**：`DS4_PREROT_DOWN=1` + `DS4_FUSED_MOE_ACC=1` + `DS4_EXL3_WIN_PREROT=1` + `DS4_LIGHT_BATCH=1`（60K Prefill `-5.94%`、20K `-4.60%`）。
 - **`DS4_PROMPT_CPU_LIGHT=4`**：离池冷轻专家交 Zen 5 AVX-512 并行计算（短追问 `56..304` `-23.47%`，搬运专家 `-55.78%`）。
 - **`DS4_READ_SLICE=1`**：单文件连续 EXL3 专家按 1 MiB 切片并发读盘（8K 冷/暖 Prefill `-10%`，`KL=0`）。
-- **`FAST7` 与 `b6_p4`**：保留 7 个近无损读题快开关（20K `-4.23%`），解码采用 Turbo 2.0 `MAX_EXPERTS=6, MIN_RANK=2, PROTECT_LAYERS=4,4`。
+- **`FAST7` 与 Turbo 2.0 `b6_p4`**：保留 7 个近无损读题快开关（20K `-4.23%`），解码采用 `MAX_EXPERTS=6, MIN_RANK=2, PROTECT_LAYERS=4,4`（三域加权 `+12.9%`、`ΔPPL +0.030%`）。
 - **`DS4_SHORT_MARK=1` + `DS4_MK_SPLIT_SAMPLE=1`**：2–7 词元单窗口检查点（4K `restore -21.85%`，`KL=0`）与双卡随机采样并行草稿头。
 - **宿主机策略**：`90W / 88°C` + `CPU 3.6 GHz / balance_power` + `8060S auto` + 双卡 `-60 mV`（整机省 ~20W、CPU 降温 `8.1°C`、8060S `+81 MHz`）。
 
@@ -139,6 +139,5 @@ python3 scripts/render_charts.py
 ## 协议与致谢
 
 - 本仓库配置、脚本、数据与文档采用 **MIT License**。
-- 引擎源码基于 [`mw00/project-maya`](https://github.com/mw00/project-maya)（根目录与 `src/ds4/` 为 MIT 协议，`src/qwen4moe/` 遵循上游协议）。
-- 感谢 `mw00/project-maya` 维护者与贡献者，特别是 [`pepuscz/strix-halo-llm`](https://github.com/pepuscz/strix-halo-llm) 提供的 Strix Halo 调优方案、双口径基准思路与上游 PR（`DS4_HELPER`、`DS4_AR2`、`DS4_SETTLE_POOL` 等）。
-- 感谢 DeepSeek 团队、EXL3 量化作者及 ROCm / TheRock 社区。
+- 引擎基于 [`mw00/project-maya`](https://github.com/mw00/project-maya)（`src/ds4/` 为 MIT 协议，其余模块见上游条款）。
+- 感谢 `mw00/project-maya` 维护者及社区同行（包括 [`pepuscz/strix-halo-llm`](https://github.com/pepuscz/strix-halo-llm)），以及 DeepSeek 与 ROCm 社区。

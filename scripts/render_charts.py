@@ -2,7 +2,7 @@
 """从 bench/showcase-20261229.json 自动生成三张北欧陶瓷画廊浅色风矢量 SVG 图表。
 
 输出：
-  - docs/benchmark-standard-5phrase.svg  （首页图 1：合成标准长文 5K–120K 冷/暖 Prefill 与 Decode）
+  - docs/benchmark-standard-long.svg       （首页图 1：标准长文 5K–120K 冷/暖 Prefill 与 Decode）
   - docs/benchmark-real-code.svg         （首页图 2：真实代码库文档 5K–120K 冷/暖 Prefill 与 Decode）
   - docs/benchmark-turbo-pareto.svg      （首页图 3：4 场景 Turbo 0/1/2 分组柱状图 + Mean KL 帕累托前沿）
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "bench" / "showcase-20261229.json"
-OUT_STD = ROOT / "docs" / "benchmark-standard-5phrase.svg"
+OUT_STD = ROOT / "docs" / "benchmark-standard-long.svg"
 OUT_REAL = ROOT / "docs" / "benchmark-real-code.svg"
 OUT_PARETO = ROOT / "docs" / "benchmark-turbo-pareto.svg"
 
@@ -406,14 +406,14 @@ def main() -> None:
     OUT_STD.write_text(
         render_context_ladder(
             data,
-            title="DeepSeek-V4.1-Flash-1214 合成标准长文测速（Standard 5-Phrase）",
-            subtitle_corpus="合成标准中英工程模板循环长文，对标社区 five-phrase 口径",
-            aria_label="DeepSeek-V4.1-Flash-1214 standard five-phrase context scaling",
+            title="DeepSeek-V4.1-Flash-1214 标准长文测速（5K–120K）",
+            subtitle_corpus="循环工程模板长文",
+            aria_label="DeepSeek-V4.1-Flash-1214 standard long-context benchmark",
             ladder_key="ladder_standard_noturbo",
             prompts_key="prompts_standard",
             settle_key="std_settle_wait_s",
-            ref_line_note="口径：循环工程模板（five-phrase 风格）· 8060S 辅助池 + DS4_SETTLE_POOL · 零 KV 缓存复用（reused=0）",
-            footnote_extra="口径说明：本图使用带递增编号的重复工程模板（高度复用专家工作集，120K 暖态 1,724 / 104.5 tok/s）；真实代码库极限压测见 benchmark-real-code.svg。",
+            ref_line_note="测试条件：冷态为 drop_caches 后首读，暖态为空闲 20s 专家搬运后强制全量重读（cold=1, reused=0）",
+            footnote_extra="说明：本图使用带递增编号的循环工程模板（120K 暖态 1,724 / 104.5 tok/s）；高唯一度真实代码库压测见 benchmark-real-code.svg。",
         ),
         encoding="utf-8",
     )
