@@ -100,6 +100,7 @@
 - **V2 算子组合**：`DS4_PREROT_DOWN=1` + `DS4_FUSED_MOE_ACC=1` + `DS4_EXL3_WIN_PREROT=1` + `DS4_LIGHT_BATCH=1`（60K Prefill `-5.94%`、20K `-4.60%`）。
 - **`DS4_PROMPT_CPU_LIGHT=4`**：离池冷轻专家交 Zen 5 AVX-512 并行计算（短追问 `56..304` `-23.47%`，搬运专家 `-55.78%`）。
 - **`DS4_READ_SLICE=1`**：单文件连续 EXL3 专家按 1 MiB 切片并发读盘（8K 冷/暖 Prefill `-10%`，`KL=0`）。
+- **`DS4_CHUNK_ALIAS=1` + PR `#2414`（`e2242689`）**：16K 分块临时显存分时复用（含 Engram 独占保护与 `y` 复用），每卡省 `632 MiB`、借槽 `17→14`，真实代码库 8K/20K/60K 冷读总耗时 `-2.80%`（少读盘 `3.86 GiB`，`first_diff=-1`）；同步引入 `#2414` 单组 TP2 热换入修复及 6 项稳定性校验。
 - **`FAST7` 与 Turbo 2.0 `b6_p4`**：保留 7 个近无损读题快开关（20K `-4.23%`），解码采用 `MAX_EXPERTS=6, MIN_RANK=2, PROTECT_LAYERS=4,4`（三域加权 `+12.9%`、`ΔPPL +0.030%`）。
 - **`DS4_SHORT_MARK=1` + `DS4_MK_SPLIT_SAMPLE=1`**：2–7 词元单窗口检查点（4K `restore -21.85%`，`KL=0`）与双卡随机采样并行草稿头。
 - **宿主机策略**：`90W / 88°C` + `CPU 3.6 GHz / balance_power` + `8060S auto` + 双卡 `-60 mV`（整机省 ~20W、CPU 降温 `8.1°C`、8060S `+81 MHz`）。

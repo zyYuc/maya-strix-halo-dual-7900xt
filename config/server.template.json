@@ -123,6 +123,7 @@
     "DS4_SHORT_MARK": "1",
     "DS4_MK_SPLIT_SAMPLE": "1",
     "DS4_READ_SLICE": "1",
+    "DS4_CHUNK_ALIAS": "1",
     "MAYA_DS4_SLOT_PREFAULT": "4",
     "DS4_VEC4_POST": "1",
     "DS4_WOA_CONTIG": "1",
