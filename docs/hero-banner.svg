@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Maya Strix Halo + Dual RX 7900 XT Hero Banner">
+<defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FCFBF8"/>
+    <stop offset="55%" stop-color="#FAF7F1"/>
+    <stop offset="100%" stop-color="#F2ECE2"/>
+  </linearGradient>
+  <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.05" fill="#DDD5C8" opacity="0.65"/>
+  </pattern>
+  <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+    <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#23211E" flood-opacity="0.055"/>
+  </filter>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#256D67"/>
+  </marker>
+</defs>
+<style>
+  text{font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+  .mono{font-family:'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;}
+  .pill{font-size:11.6px;font-weight:700;letter-spacing:0.8px;fill:#256D67;}
+  .h1{font-size:45px;font-weight:800;letter-spacing:-1.1px;fill:#1E1C1A;}
+  .h1-sub{font-size:41px;font-weight:700;letter-spacing:-0.9px;fill:#2F5485;}
+  .lead{font-size:15px;fill:#5A544C;font-weight:500;}
+  .sec{font-size:10.8px;font-weight:700;letter-spacing:1.0px;fill:#7D756A;}
+  .kpi-num{font-size:40px;font-weight:800;letter-spacing:-1.0px;}
+  .kpi-unit{font-size:16px;font-weight:700;}
+  .kpi-lbl{font-size:13.2px;font-weight:700;fill:#23211E;}
+  .kpi-sub{font-size:11.5px;fill:#645E56;}
+  .node-t{font-size:13px;font-weight:700;fill:#23211E;}
+  .node-s{font-size:10.8px;fill:#645E56;}
+  .foot{font-size:12.2px;fill:#645E56;}
+</style>
+<rect width="1280" height="640" fill="url(#bgGrad)"/>
+<rect width="1280" height="640" fill="url(#dotGrid)"/>
+<circle cx="1190" cy="70" r="240" fill="#256D67" opacity="0.045"/>
+<circle cx="80" cy="590" r="210" fill="#2F5485" opacity="0.045"/>
+<rect x="0" y="0" width="1280" height="6" fill="#256D67"/>
+<rect x="420" y="0" width="220" height="6" fill="#2F5485"/>
+<rect x="640" y="0" width="120" height="6" fill="#B87D2B"/>
+<rect x="52" y="46" width="386" height="30" rx="15" fill="#E8F2F0" stroke="#BBD8D4" stroke-width="1"/>
+<text x="68" y="65" class="pill">ROCM 10.2.0  ·  PROJECT MAYA  ·  EXL3 2.5 BPW</text>
+<text x="52" y="130" class="h1">Maya Strix Halo</text>
+<text x="52" y="179" class="h1-sub">+ Dual RX 7900 XT</text>
+<text x="52" y="213" class="lead">DeepSeek-V4.1-Flash-1214 (512K) on 128 GB Mini-PC + 2× OCuLink eGPUs</text>
+<text x="52" y="236" class="lead">Reproducible tuning recipe, dual-corpus benchmarks &amp; RDNA3 engine fork</text>
+<g filter="url(#cardShadow)">
+  <rect x="52" y="268" width="586" height="296" rx="16" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1.2"/>
+</g>
+<text x="74" y="298" class="sec">HETEROGENEOUS 3-GPU TOPOLOGY (ZERO SWAP · 128 GB UMA)</text>
+<rect x="74" y="316" width="260" height="166" rx="12" fill="#F6F3EC" stroke="#D8CFC1" stroke-width="1.2"/>
+<text x="90" y="340" class="node-t">FEVM FAEX1 Mini-PC</text>
+<text x="90" y="358" class="node-s">Ryzen AI Max+ 395 · 16C/32T</text>
+<text x="90" y="374" class="node-s">128 GB LPDDR5x (~229 GB/s)</text>
+<rect x="88" y="388" width="232" height="80" rx="9" fill="#E9F3F1" stroke="#B7D6D1" stroke-width="1.1"/>
+<text x="102" y="410" font-size="12.8" font-weight="700" fill="#1F5B56">Radeon 8060S (gfx1151)</text>
+<text x="102" y="428" class="node-s">110 GB Resident Helper Pool</text>
+<text x="102" y="446" class="node-s">~9,853 Experts · 96.5% Off-VRAM</text>
+<rect x="74" y="496" width="260" height="48" rx="10" fill="#FBF6EE" stroke="#E4D3B7" stroke-width="1.1"/>
+<text x="90" y="517" font-size="12.8" font-weight="700" fill="#8C5D1B">1 TB PC SN740 NVMe (PCIe 4.0)</text>
+<text x="90" y="534" class="node-s">361 GB Pack · 1 MiB Sliced Async Read</text>
+<line x1="336" y1="364" x2="404" y2="364" stroke="#256D67" stroke-width="2.4" marker-end="url(#arrowTeal)"/>
+<text x="369" y="354" text-anchor="middle" font-size="10.2" font-weight="700" fill="#256D67">OCuLink</text>
+<text x="369" y="379" text-anchor="middle" font-size="9.5" fill="#645E56">PCIe 4×4</text>
+<line x1="336" y1="456" x2="404" y2="456" stroke="#256D67" stroke-width="2.4" marker-end="url(#arrowTeal)"/>
+<text x="369" y="446" text-anchor="middle" font-size="10.2" font-weight="700" fill="#256D67">OCuLink</text>
+<text x="369" y="471" text-anchor="middle" font-size="9.5" fill="#645E56">PCIe 4×4</text>
+<rect x="410" y="316" width="206" height="100" rx="12" fill="#EEF3F9" stroke="#C0D0E4" stroke-width="1.2"/>
+<text x="426" y="340" font-size="13" font-weight="700" fill="#23436E">GPU 0 · RX 7900 XT</text>
+<text x="426" y="359" class="node-s">20 GB VRAM · gfx1100 TP2</text>
+<text x="426" y="376" class="node-s">Vastarmor + Minisforum DEG1</text>
+<text x="426" y="397" font-size="10.6" font-weight="700" fill="#2F5485">~1,240 Hot Experts · -60 mV</text>
+<rect x="410" y="430" width="206" height="114" rx="12" fill="#EEF3F9" stroke="#C0D0E4" stroke-width="1.2"/>
+<text x="426" y="454" font-size="13" font-weight="700" fill="#23436E">GPU 1 · RX 7900 XT</text>
+<text x="426" y="473" class="node-s">20 GB VRAM · gfx1100 TP2</text>
+<text x="426" y="490" class="node-s">Sapphire + ADT-K43SG</text>
+<text x="426" y="510" font-size="10.6" font-weight="700" fill="#2F5485">~1,240 Hot Experts · -60 mV</text>
+<text x="426" y="528" font-size="10.2" fill="#645E56">CHUNK_ALIAS: +632 MiB/GPU</text>
+<g filter="url(#cardShadow)">
+  <rect x="658" y="48" width="278" height="246" rx="16" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1.2"/>
+  <rect x="952" y="48" width="278" height="246" rx="16" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1.2"/>
+  <rect x="658" y="310" width="278" height="254" rx="16" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1.2"/>
+  <rect x="952" y="310" width="278" height="254" rx="16" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1.2"/>
+</g>
+<rect x="680" y="70" width="44" height="5" rx="2.5" fill="#256D67"/>
+<text x="680" y="98" class="sec">120K LONG-CONTEXT PREFILL</text>
+<text x="680" y="156" class="kpi-num" fill="#256D67">1,724</text>
+<text x="794" y="156" class="kpi-unit" fill="#256D67">tok/s</text>
+<text x="680" y="188" class="kpi-lbl">Standard Corpus (Warm, No Turbo)</text>
+<text x="680" y="213" class="kpi-sub">1,522 tok/s on 120K Real Codebase</text>
+<text x="680" y="233" class="kpi-sub">Streaming 32,795 experts (107 GB)</text>
+<rect x="680" y="250" width="174" height="24" rx="6" fill="#E8F2F0"/>
+<text x="691" y="266" font-size="11" font-weight="700" fill="#256D67">reused=0 · full cold re-read</text>
+<rect x="974" y="70" width="44" height="5" rx="2.5" fill="#2F5485"/>
+<text x="974" y="98" class="sec">LONG-CONTEXT DECODE &amp; RECALL</text>
+<text x="974" y="156" class="kpi-num" fill="#2F5485">107.3</text>
+<text x="1088" y="156" class="kpi-unit" fill="#2F5485">tok/s</text>
+<text x="974" y="188" class="kpi-lbl">60K Cold Decode (104.5 at 120K)</text>
+<text x="974" y="213" class="kpi-sub">85.9 tok/s on 120K Real Codebase</text>
+<text x="974" y="233" class="kpi-sub">DSpark speculative decode (conf 0.35)</text>
+<rect x="974" y="250" width="192" height="24" rx="6" fill="#EEF3F9"/>
+<text x="985" y="266" font-size="11" font-weight="700" fill="#2F5485">50 / 50 (100%) 5-Needle Recall</text>
+<rect x="680" y="332" width="44" height="5" rx="2.5" fill="#C45B3E"/>
+<text x="680" y="360" class="sec">TURBO 2.0 PARETO FRONTIER</text>
+<text x="680" y="418" class="kpi-num" fill="#256D67">+12.9%</text>
+<text x="680" y="448" class="kpi-lbl">Balanced b6_p4 (66.6 tok/s avg)</text>
+<text x="680" y="471" class="kpi-sub">ΔPPL +0.030% · Top-1 97.4% · KL 0.0040</text>
+<line x1="680" y1="490" x2="914" y2="490" stroke="#EAE4DA" stroke-width="1"/>
+<text x="680" y="514" font-size="14.2" font-weight="800" fill="#C45B3E">b3_p2 Max: +25.4% (74.0 tok/s)</text>
+<text x="680" y="536" class="kpi-sub">+37.8% zh_reason · KL 0.0147 (4,347 tok)</text>
+<rect x="974" y="332" width="44" height="5" rx="2.5" fill="#B87D2B"/>
+<text x="974" y="360" class="sec">LOSSLESS KERNELS &amp; UPSTREAM</text>
+<text x="974" y="418" class="kpi-num" fill="#B87D2B">-39.2%</text>
+<text x="974" y="448" class="kpi-lbl">Short Follow-up Latency vs Stock</text>
+<text x="974" y="471" class="kpi-sub">+15.6% 20K Prefill · +35.7% 60K Decode</text>
+<line x1="974" y1="490" x2="1208" y2="490" stroke="#EAE4DA" stroke-width="1"/>
+<text x="974" y="514" font-size="13.8" font-weight="800" fill="#23211E">6 Upstream PRs · #2078 Merged</text>
+<text x="974" y="536" class="kpi-sub">CHUNK_ALIAS · READ_SLICE · SHORT_MARK</text>
+<line x1="52" y1="592" x2="1228" y2="592" stroke="#DCD4C7" stroke-width="1"/>
+<text x="52" y="617" class="foot mono">github.com/zyYuc/maya-strix-halo-dual-7900xt</text>
+<text x="1228" y="617" text-anchor="end" class="foot">Engine Fork: zyYuc/project-maya@strix-halo-xt (e2242689) · Ubuntu 26.04 · Kernel 7.0 · MIT</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" role="img" aria-label="Optimization Journey and Verified Gains">
+<style>
+text{font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+.title{font-size:22.5px;font-weight:800;letter-spacing:-0.4px;fill:#23211E;}
+.sub{font-size:12.4px;fill:#645E56;}
+.panel{font-size:15.2px;font-weight:700;fill:#23211E;}
+.row-t{font-size:12.4px;font-weight:700;fill:#23211E;}
+.row-s{font-size:10.5px;fill:#645E56;}
+.bar-v{font-size:11.8px;font-weight:800;}
+</style>
+<rect width="1160" height="560" rx="14" fill="#FAF8F4" stroke="#E5DED3" stroke-width="1.2"/>
+<text x="40" y="42" class="title">Optimization Journey: Stock v1.2.21 (70725c61) to Active Build (e2242689)</text>
+<text x="40" y="66" class="sub">Left: Head-to-head cumulative speedup under frozen profile (bench/unified-compare-20261227.json) · Right: Isolated verified gains per feature</text>
+<rect x="28" y="88" width="540" height="422" rx="12" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1"/>
+<text x="48" y="117" class="panel">Cumulative Gains: Stock 70725c61 vs ca3a7dcd</text>
+<text x="48" y="136" class="sub">Same weights &amp; read-only profile · ROCm 7.2.4 → 10.2.0 (pre-SLICE/FAST7/ALIAS)</text>
+<text x="48" y="172" class="row-t">Follow-up +89 tok</text>
+<text x="48" y="187" class="row-s">951 → 579 ms (-39.2% time)</text>
+<rect x="228" y="160" width="252" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="228" y="160" width="231.5" height="18" rx="9" fill="#256D67"/>
+<text x="490" y="173" class="bar-v" fill="#256D67">+64.3%</text>
+<text x="48" y="220" class="row-t">60K Warm Decode</text>
+<text x="48" y="235" class="row-s">69.8 → 95.4 tok/s</text>
+<rect x="228" y="208" width="252" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="228" y="208" width="131.8" height="18" rx="9" fill="#2F5485"/>
+<text x="490" y="221" class="bar-v" fill="#2F5485">+36.6%</text>
+<text x="48" y="268" class="row-t">60K Cold Decode</text>
+<text x="48" y="283" class="row-s">62.7 → 85.1 tok/s</text>
+<rect x="228" y="256" width="252" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="228" y="256" width="128.5" height="18" rx="9" fill="#2F5485"/>
+<text x="490" y="269" class="bar-v" fill="#2F5485">+35.7%</text>
+<text x="48" y="316" class="row-t">20K Cold Prefill</text>
+<text x="48" y="331" class="row-s">963 → 1,113 tok/s</text>
+<rect x="228" y="304" width="252" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="228" y="304" width="56.2" height="18" rx="9" fill="#256D67"/>
+<text x="490" y="317" class="bar-v" fill="#256D67">+15.6%</text>
+<text x="48" y="364" class="row-t">4K Cold Prefill</text>
+<text x="48" y="379" class="row-s">402 → 454 tok/s</text>
+<rect x="228" y="352" width="252" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="228" y="352" width="46.4" height="18" rx="9" fill="#256D67"/>
+<text x="490" y="365" class="bar-v" fill="#256D67">+12.9%</text>
+<text x="48" y="412" class="row-t">60K Cold Prefill</text>
+<text x="48" y="427" class="row-s">1,344 → 1,494 t/s (-12.7 GB)</text>
+<rect x="228" y="400" width="252" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="228" y="400" width="40.3" height="18" rx="9" fill="#256D67"/>
+<text x="490" y="413" class="bar-v" fill="#256D67">+11.2%</text>
+<text x="48" y="460" class="row-t">20K Warm Prefill</text>
+<text x="48" y="475" class="row-s">1,017 → 1,128 tok/s</text>
+<rect x="228" y="448" width="252" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="228" y="448" width="39.2" height="18" rx="9" fill="#256D67"/>
+<text x="490" y="461" class="bar-v" fill="#256D67">+10.9%</text>
+<rect x="588" y="88" width="544" height="422" rx="12" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1"/>
+<text x="608" y="117" class="panel">Isolated Feature Gains (1v1 / ABBA Verified)</text>
+<text x="608" y="136" class="sub">Per-feature deltas on target workload (not additive · details in CHANGELOG.md)</text>
+<text x="608" y="172" class="row-t">DS4_PROMPT_CPU_LIGHT=4</text>
+<text x="608" y="187" class="row-s">PR #2204 · 56-304 tok follow-up</text>
+<rect x="824" y="160" width="198" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="824" y="160" width="179.0" height="18" rx="9" fill="#256D67"/>
+<text x="1032" y="173" class="bar-v" fill="#256D67">-23.5% time</text>
+<text x="608" y="220" class="row-t">DS4_SHORT_MARK=1</text>
+<text x="608" y="235" class="row-s">PR #2365 · 2-7 tok 4K restore (KL=0)</text>
+<rect x="824" y="208" width="198" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="824" y="208" width="166.8" height="18" rx="9" fill="#256D67"/>
+<text x="1032" y="221" class="bar-v" fill="#256D67">-21.9% time</text>
+<text x="608" y="268" class="row-t">Turbo 2.0 b6_p4</text>
+<text x="608" y="283" class="row-s">3-domain decode (KL 0.0040)</text>
+<rect x="824" y="256" width="198" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="824" y="256" width="98.2" height="18" rx="9" fill="#C45B3E"/>
+<text x="1032" y="269" class="bar-v" fill="#C45B3E">+12.9% tok/s</text>
+<text x="608" y="316" class="row-t">DS4_READ_SLICE=1</text>
+<text x="608" y="331" class="row-s">PR #2364 · 8K warm prefill (KL=0)</text>
+<rect x="824" y="304" width="198" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="824" y="304" width="80.7" height="18" rx="9" fill="#2F5485"/>
+<text x="1032" y="317" class="bar-v" fill="#2F5485">-10.6% time</text>
+<text x="608" y="364" class="row-t">V2 RDNA3 Kernels</text>
+<text x="608" y="379" class="row-s">PR #2211 · 60K cold prefill</text>
+<rect x="824" y="352" width="198" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="824" y="352" width="44.9" height="18" rx="9" fill="#2F5485"/>
+<text x="1032" y="365" class="bar-v" fill="#2F5485">-5.9% time</text>
+<text x="608" y="412" class="row-t">FAST7 Prefill Subset</text>
+<text x="608" y="427" class="row-s">20K cold prefill (KL 0.0063)</text>
+<rect x="824" y="400" width="198" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="824" y="400" width="32.0" height="18" rx="9" fill="#B87D2B"/>
+<text x="1032" y="413" class="bar-v" fill="#B87D2B">-4.2% time</text>
+<text x="608" y="460" class="row-t">DS4_CHUNK_ALIAS=1</text>
+<text x="608" y="475" class="row-s">e2242689 · 8K/20K/60K cold (KL=0)</text>
+<rect x="824" y="448" width="198" height="18" rx="9" fill="#F2EDE4"/>
+<rect x="824" y="448" width="21.3" height="18" rx="9" fill="#256D67"/>
+<text x="1032" y="461" class="bar-v" fill="#256D67">-2.8% / 632M</text>
+<text x="40" y="538" class="sub">Additional host win: CPU 3.6 GHz + balance_power cuts ~20 W wall power, cools CPU by 8.1 °C (83.9 → 75.8 °C), and boosts Radeon 8060S clock by +81 MHz.</text>
+</svg>

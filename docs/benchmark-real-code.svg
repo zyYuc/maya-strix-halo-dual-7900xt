@@ -1,145 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 828" role="img" aria-label="DeepSeek-V4.1-Flash-1214 real code context scaling">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 840" role="img" aria-label="DeepSeek-V4.1-Flash-1214 real codebase stress test">
 <style>
-text{font-family:-apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;fill:#2C2A27;}
-.title{font-size:23.5px;font-weight:700;letter-spacing:-0.2px;}
-.sub{font-size:12.8px;fill:#6E685F;}
-.panel{font-size:16px;font-weight:700;fill:#2C2A27;}
-.tick{font-size:12px;fill:#6E685F;}
-.legend{font-size:12.4px;fill:#2C2A27;}
-.val{font-size:11.6px;font-weight:700;}
-.val-sub{font-size:10.0px;fill:#6E685F;}
-.grid{stroke:#E5DFD5;stroke-width:1;stroke-dasharray:3 4;}
+text{font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+.title{font-size:23px;font-weight:800;letter-spacing:-0.4px;fill:#23211E;}
+.sub{font-size:12.6px;fill:#645E56;}
+.panel{font-size:15.5px;font-weight:700;fill:#23211E;}
+.tick{font-size:12px;fill:#645E56;}
+.legend{font-size:12.2px;fill:#23211E;font-weight:500;}
+.val{font-size:12.0px;font-weight:800;}
+.val-sub{font-size:10.0px;fill:#645E56;}
+.grid{stroke:#E7E1D7;stroke-width:1;stroke-dasharray:3 4;}
 .axis{stroke:#C9C0B4;stroke-width:1.2;}
 </style>
-<rect width="1140" height="828" rx="14" fill="#FAF8F4" stroke="#E6E0D6" stroke-width="1.2"/>
-<text x="46" y="45" class="title">DeepSeek-V4.1-Flash-1214 真实代码库极限压测（高唯一度）</text>
-<text x="46" y="70" class="sub">Ryzen AI Max+ 395（128 GB）+ 2× RX 7900 XT 20 GB（OCuLink）+ 8060S 辅助池 · ROCm 10.2.0 · EXL3 2.5 bpw · thinking off · temp=0</text>
-<text x="46" y="92" class="sub">去重真实源码与文档混合语料（8-gram 0.940–0.979）· 5 暗号检索：冷 5/5 · 暖 5/5 全中 · 无损基准（reused=0）</text>
-<rect x="34" y="114" width="1072" height="304" rx="10" fill="#FFFFFF" stroke="#E6E0D6" stroke-width="1"/>
-<text x="54" y="142" class="panel">读题速度 Prefill（tok/s，越高越好 · 附读盘 GB）</text>
-<line x1="654" y1="137" x2="686" y2="137" stroke="#3B5B8A" stroke-width="2.8"/>
-<text x="694" y="141" class="legend">冷态（清页缓存首读）</text>
-<line x1="852" y1="137" x2="884" y2="137" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
-<text x="892" y="141" class="legend">暖态（空闲 25s 后重读）</text>
-<line class="grid" x1="92" y1="384.0" x2="1054" y2="384.0"/>
-<text class="tick" x="82" y="388.0" text-anchor="end">0</text>
-<line class="grid" x1="92" y1="330.0" x2="1054" y2="330.0"/>
-<text class="tick" x="82" y="334.0" text-anchor="end">500</text>
-<line class="grid" x1="92" y1="276.0" x2="1054" y2="276.0"/>
-<text class="tick" x="82" y="280.0" text-anchor="end">1000</text>
-<line class="grid" x1="92" y1="222.0" x2="1054" y2="222.0"/>
-<text class="tick" x="82" y="226.0" text-anchor="end">1500</text>
-<line class="grid" x1="92" y1="168.0" x2="1054" y2="168.0"/>
-<text class="tick" x="82" y="172.0" text-anchor="end">2000</text>
-<line class="axis" x1="92" y1="384" x2="1054" y2="384"/>
-<line class="grid" x1="150.8" y1="168" x2="150.8" y2="384"/>
-<text class="tick" x="150.8" y="403" text-anchor="middle">5K</text>
-<line class="grid" x1="274.8" y1="168" x2="274.8" y2="384"/>
-<text class="tick" x="274.8" y="403" text-anchor="middle">8K</text>
-<line class="grid" x1="516.4" y1="168" x2="516.4" y2="384"/>
-<text class="tick" x="516.4" y="403" text-anchor="middle">20K</text>
-<line class="grid" x1="806.1" y1="168" x2="806.1" y2="384"/>
-<text class="tick" x="806.1" y="403" text-anchor="middle">60K</text>
-<line class="grid" x1="988.9" y1="168" x2="988.9" y2="384"/>
-<text class="tick" x="988.9" y="403" text-anchor="middle">120K</text>
-<path d="M150.8 323.9 L274.8 298.9 L516.4 271.7 L806.1 223.3 L988.9 221.6" fill="none" stroke="#3B5B8A" stroke-width="2.8"/>
-<path d="M150.8 313.7 L274.8 290.3 L516.4 269.9 L806.1 231.8 L988.9 219.6" fill="none" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
-<circle cx="150.8" cy="323.9" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="150.8" cy="313.7" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="150.8" y="291.7" text-anchor="middle" fill="#2E6F6B">651</text>
-<text class="val-sub" x="150.8" y="303.7" text-anchor="middle">暖 · 21G</text>
-<text class="val" x="150.8" y="341.9" text-anchor="middle" fill="#3B5B8A">556</text>
-<text class="val-sub" x="150.8" y="353.9" text-anchor="middle">冷 · 28G</text>
-<circle cx="274.8" cy="298.9" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="274.8" cy="290.3" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="274.8" y="268.3" text-anchor="middle" fill="#2E6F6B">867</text>
-<text class="val-sub" x="274.8" y="280.3" text-anchor="middle">暖 · 23G</text>
-<text class="val" x="274.8" y="316.9" text-anchor="middle" fill="#3B5B8A">788</text>
-<text class="val-sub" x="274.8" y="328.9" text-anchor="middle">冷 · 26G</text>
-<circle cx="516.4" cy="271.7" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="516.4" cy="269.9" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="516.4" y="247.9" text-anchor="middle" fill="#2E6F6B">1056</text>
-<text class="val-sub" x="516.4" y="259.9" text-anchor="middle">暖 · 36G</text>
-<text class="val" x="516.4" y="295.9" text-anchor="middle" fill="#3B5B8A">1040</text>
-<text class="val-sub" x="516.4" y="307.9" text-anchor="middle">冷 · 40G</text>
-<circle cx="806.1" cy="223.3" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="806.1" cy="231.8" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="806.1" y="201.3" text-anchor="middle" fill="#3B5B8A">1488</text>
-<text class="val-sub" x="806.1" y="213.3" text-anchor="middle">冷 · 72G</text>
-<text class="val" x="806.1" y="249.8" text-anchor="middle" fill="#2E6F6B">1410</text>
-<text class="val-sub" x="806.1" y="261.8" text-anchor="middle">暖 · 71G</text>
-<circle cx="988.9" cy="221.6" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="988.9" cy="219.6" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="988.9" y="197.6" text-anchor="middle" fill="#2E6F6B">1522</text>
-<text class="val-sub" x="988.9" y="209.6" text-anchor="middle">暖 · 107G</text>
-<text class="val" x="988.9" y="245.6" text-anchor="middle" fill="#3B5B8A">1504</text>
-<text class="val-sub" x="988.9" y="257.6" text-anchor="middle">冷 · 112G</text>
-<rect x="34" y="436" width="1072" height="328" rx="10" fill="#FFFFFF" stroke="#E6E0D6" stroke-width="1"/>
-<text x="54" y="464" class="panel">吐字速度 Decode（tok/s，256 tok · 附每轮耗时）</text>
-<line x1="654" y1="459" x2="686" y2="459" stroke="#3B5B8A" stroke-width="2.8"/>
-<text x="694" y="463" class="legend">冷态（首轮）</text>
-<line x1="852" y1="459" x2="884" y2="459" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
-<text x="892" y="463" class="legend">暖态（空闲 25s 后）</text>
-<line class="grid" x1="92" y1="720.0" x2="1054" y2="720.0"/>
-<text class="tick" x="82" y="724.0" text-anchor="end">0</text>
-<line class="grid" x1="92" y1="688.0" x2="1054" y2="688.0"/>
-<text class="tick" x="82" y="692.0" text-anchor="end">20</text>
-<line class="grid" x1="92" y1="656.0" x2="1054" y2="656.0"/>
-<text class="tick" x="82" y="660.0" text-anchor="end">40</text>
-<line class="grid" x1="92" y1="624.0" x2="1054" y2="624.0"/>
-<text class="tick" x="82" y="628.0" text-anchor="end">60</text>
-<line class="grid" x1="92" y1="592.0" x2="1054" y2="592.0"/>
-<text class="tick" x="82" y="596.0" text-anchor="end">80</text>
-<line class="grid" x1="92" y1="560.0" x2="1054" y2="560.0"/>
-<text class="tick" x="82" y="564.0" text-anchor="end">100</text>
-<line class="grid" x1="92" y1="528.0" x2="1054" y2="528.0"/>
-<text class="tick" x="82" y="532.0" text-anchor="end">120</text>
-<line class="grid" x1="92" y1="496.0" x2="1054" y2="496.0"/>
-<text class="tick" x="82" y="500.0" text-anchor="end">140</text>
-<line class="axis" x1="92" y1="720" x2="1054" y2="720"/>
-<line class="grid" x1="150.8" y1="496" x2="150.8" y2="720"/>
-<text class="tick" x="150.8" y="740" text-anchor="middle">5K</text>
-<line class="grid" x1="274.8" y1="496" x2="274.8" y2="720"/>
-<text class="tick" x="274.8" y="740" text-anchor="middle">8K</text>
-<line class="grid" x1="516.4" y1="496" x2="516.4" y2="720"/>
-<text class="tick" x="516.4" y="740" text-anchor="middle">20K</text>
-<line class="grid" x1="806.1" y1="496" x2="806.1" y2="720"/>
-<text class="tick" x="806.1" y="740" text-anchor="middle">60K</text>
-<line class="grid" x1="988.9" y1="496" x2="988.9" y2="720"/>
-<text class="tick" x="988.9" y="740" text-anchor="middle">120K</text>
-<text class="val-sub" x="54" y="484">压力特征：120K 单轮需从 NVMe 按需搬运 3.2 万+ 个专家（读盘 107–112 GB），仍保持 1,504–1,522 tok/s 读题与 84–86 tok/s 吐字</text>
-<path d="M150.8 622.9 L274.8 595.2 L516.4 580.1 L806.1 596.8 L988.9 585.2" fill="none" stroke="#3B5B8A" stroke-width="2.8"/>
-<path d="M150.8 579.1 L274.8 579.8 L516.4 561.8 L806.1 595.6 L988.9 582.6" fill="none" stroke="#2E6F6B" stroke-width="2.8" stroke-dasharray="7 4"/>
-<circle cx="150.8" cy="622.9" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="150.8" cy="579.1" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="150.8" y="557.1" text-anchor="middle" fill="#2E6F6B">88.1</text>
-<text class="val-sub" x="150.8" y="569.1" text-anchor="middle">暖 · 34.6ms</text>
-<text class="val" x="150.8" y="640.9" text-anchor="middle" fill="#3B5B8A">60.7</text>
-<text class="val-sub" x="150.8" y="652.9" text-anchor="middle">冷 · 46.9ms</text>
-<circle cx="274.8" cy="595.2" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="274.8" cy="579.8" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="274.8" y="557.8" text-anchor="middle" fill="#2E6F6B">87.6</text>
-<text class="val-sub" x="274.8" y="569.8" text-anchor="middle">暖 · 33.2ms</text>
-<text class="val" x="274.8" y="613.2" text-anchor="middle" fill="#3B5B8A">78.0</text>
-<text class="val-sub" x="274.8" y="625.2" text-anchor="middle">冷 · 33.1ms</text>
-<circle cx="516.4" cy="580.1" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="516.4" cy="561.8" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="516.4" y="539.8" text-anchor="middle" fill="#2E6F6B">98.9</text>
-<text class="val-sub" x="516.4" y="551.8" text-anchor="middle">暖 · 33.2ms</text>
-<text class="val" x="516.4" y="598.1" text-anchor="middle" fill="#3B5B8A">87.4</text>
-<text class="val-sub" x="516.4" y="610.1" text-anchor="middle">冷 · 34.5ms</text>
-<circle cx="806.1" cy="596.8" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="806.1" cy="595.6" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="806.1" y="573.6" text-anchor="middle" fill="#2E6F6B">77.7</text>
-<text class="val-sub" x="806.1" y="585.6" text-anchor="middle">暖 · 32.6ms</text>
-<text class="val" x="806.1" y="621.6" text-anchor="middle" fill="#3B5B8A">77.0</text>
-<text class="val-sub" x="806.1" y="633.6" text-anchor="middle">冷 · 33.2ms</text>
-<circle cx="988.9" cy="585.2" r="4.8" fill="#3B5B8A" stroke="#fff" stroke-width="1.3"/>
-<circle cx="988.9" cy="582.6" r="4.8" fill="#2E6F6B" stroke="#fff" stroke-width="1.3"/>
-<text class="val" x="988.9" y="560.6" text-anchor="middle" fill="#2E6F6B">85.9</text>
-<text class="val-sub" x="988.9" y="572.6" text-anchor="middle">暖 · 33.9ms</text>
-<text class="val" x="988.9" y="608.6" text-anchor="middle" fill="#3B5B8A">84.3</text>
-<text class="val-sub" x="988.9" y="620.6" text-anchor="middle">冷 · 35.3ms</text>
-<text x="46" y="793" class="sub">注：横轴为对数刻度；冷态指清空 Linux 页缓存后首读；暖态指同提示词空闲等待 25s（触发热点专家搬运进显存与 8060S 池）后带 cold=1 全量重读，非 KV 缓存复用。</text>
-<text x="46" y="814" class="sub">口径说明：本图为高唯一度真实代码库极限压力测试；4 档 Turbo 同起跑线对比及 PPL/KL 质量损失见 benchmark-turbo-pareto.svg。</text>
+<rect width="1160" height="840" rx="14" fill="#FAF8F4" stroke="#E5DED3" stroke-width="1.2"/>
+<text x="44" y="45" class="title">DeepSeek-V4.1-Flash-1214 Real Codebase Stress Test (High Uniqueness)</text>
+<text x="44" y="70" class="sub">FEVM FAEX1 (Ryzen AI Max+ 395, 128 GB) + 2× RX 7900 XT 20 GB (OCuLink) + 8060S Helper Pool · ROCm 10.2.0 · EXL3 2.5 bpw · thinking off · temp=0</text>
+<text x="44" y="92" class="sub">Deduplicated source code &amp; technical docs (8-gram uniq 0.940-0.979) · 5-Needle Recall: Cold 5/5 · Warm 5/5 (100%) · No-Turbo Lossless Baseline (reused=0)</text>
+<rect x="34" y="114" width="1092" height="310" rx="12" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1"/>
+<text x="54" y="143" class="panel">Prefill Throughput (tok/s, higher is better · NVMe disk read GB)</text>
+<line x1="650" y1="138" x2="682" y2="138" stroke="#2F5485" stroke-width="2.8"/>
+<text x="690" y="142" class="legend">Cold (post drop_caches)</text>
+<line x1="862" y1="138" x2="894" y2="138" stroke="#256D67" stroke-width="2.8" stroke-dasharray="7 4"/>
+<text x="902" y="142" class="legend">Warm (25s idle settle, cold=1)</text>
+<line class="grid" x1="94" y1="390.0" x2="1072" y2="390.0"/>
+<text class="tick" x="84" y="394.0" text-anchor="end">0</text>
+<line class="grid" x1="94" y1="335.5" x2="1072" y2="335.5"/>
+<text class="tick" x="84" y="339.5" text-anchor="end">500</text>
+<line class="grid" x1="94" y1="281.0" x2="1072" y2="281.0"/>
+<text class="tick" x="84" y="285.0" text-anchor="end">1000</text>
+<line class="grid" x1="94" y1="226.5" x2="1072" y2="226.5"/>
+<text class="tick" x="84" y="230.5" text-anchor="end">1500</text>
+<line class="grid" x1="94" y1="172.0" x2="1072" y2="172.0"/>
+<text class="tick" x="84" y="176.0" text-anchor="end">2000</text>
+<line class="axis" x1="94" y1="390" x2="1072" y2="390"/>
+<line class="grid" x1="159.9" y1="172" x2="159.9" y2="390"/>
+<text class="tick" x="159.9" y="409" text-anchor="middle">5K</text>
+<line class="grid" x1="284.5" y1="172" x2="284.5" y2="390"/>
+<text class="tick" x="284.5" y="409" text-anchor="middle">8K</text>
+<line class="grid" x1="527.4" y1="172" x2="527.4" y2="390"/>
+<text class="tick" x="527.4" y="409" text-anchor="middle">20K</text>
+<line class="grid" x1="818.7" y1="172" x2="818.7" y2="390"/>
+<text class="tick" x="818.7" y="409" text-anchor="middle">60K</text>
+<line class="grid" x1="1002.4" y1="172" x2="1002.4" y2="390"/>
+<text class="tick" x="1002.4" y="409" text-anchor="middle">120K</text>
+<path d="M159.9 329.4 L284.5 304.1 L527.4 276.7 L818.7 227.8 L1002.4 226.1" fill="none" stroke="#2F5485" stroke-width="2.8"/>
+<path d="M159.9 319.0 L284.5 295.5 L527.4 274.9 L818.7 236.4 L1002.4 224.1" fill="none" stroke="#256D67" stroke-width="2.8" stroke-dasharray="7 4"/>
+<circle cx="159.9" cy="329.4" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="159.9" cy="319.0" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="159.9" y="296.0" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">651</text>
+<text class="val-sub" x="159.9" y="308.0" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 21 GB</text>
+<text class="val" x="159.9" y="347.4" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">556</text>
+<text class="val-sub" x="159.9" y="359.4" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 28 GB</text>
+<circle cx="284.5" cy="304.1" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="284.5" cy="295.5" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="284.5" y="272.5" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">867</text>
+<text class="val-sub" x="284.5" y="284.5" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 23 GB</text>
+<text class="val" x="284.5" y="322.1" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">788</text>
+<text class="val-sub" x="284.5" y="334.1" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 26 GB</text>
+<circle cx="527.4" cy="276.7" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="527.4" cy="274.9" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="527.4" y="251.9" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">1056</text>
+<text class="val-sub" x="527.4" y="263.9" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 36 GB</text>
+<text class="val" x="527.4" y="299.9" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">1040</text>
+<text class="val-sub" x="527.4" y="311.9" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 40 GB</text>
+<circle cx="818.7" cy="227.8" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="818.7" cy="236.4" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="818.7" y="204.8" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">1488</text>
+<text class="val-sub" x="818.7" y="216.8" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 72 GB</text>
+<text class="val" x="818.7" y="254.4" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">1410</text>
+<text class="val-sub" x="818.7" y="266.4" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 71 GB</text>
+<circle cx="1002.4" cy="226.1" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="1002.4" cy="224.1" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="1002.4" y="201.1" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">1522</text>
+<text class="val-sub" x="1002.4" y="213.1" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 107 GB</text>
+<text class="val" x="1002.4" y="249.1" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">1504</text>
+<text class="val-sub" x="1002.4" y="261.1" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 112 GB</text>
+<rect x="34" y="442" width="1092" height="332" rx="12" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1"/>
+<text x="54" y="471" class="panel">Decode Throughput (tok/s, 256 tokens · ms/round)</text>
+<line x1="650" y1="466" x2="682" y2="466" stroke="#2F5485" stroke-width="2.8"/>
+<text x="690" y="470" class="legend">Cold (first pass)</text>
+<line x1="862" y1="466" x2="894" y2="466" stroke="#256D67" stroke-width="2.8" stroke-dasharray="7 4"/>
+<text x="902" y="470" class="legend">Warm (post 25s settle)</text>
+<line class="grid" x1="94" y1="728.0" x2="1072" y2="728.0"/>
+<text class="tick" x="84" y="732.0" text-anchor="end">0</text>
+<line class="grid" x1="94" y1="696.0" x2="1072" y2="696.0"/>
+<text class="tick" x="84" y="700.0" text-anchor="end">20</text>
+<line class="grid" x1="94" y1="664.0" x2="1072" y2="664.0"/>
+<text class="tick" x="84" y="668.0" text-anchor="end">40</text>
+<line class="grid" x1="94" y1="632.0" x2="1072" y2="632.0"/>
+<text class="tick" x="84" y="636.0" text-anchor="end">60</text>
+<line class="grid" x1="94" y1="600.0" x2="1072" y2="600.0"/>
+<text class="tick" x="84" y="604.0" text-anchor="end">80</text>
+<line class="grid" x1="94" y1="568.0" x2="1072" y2="568.0"/>
+<text class="tick" x="84" y="572.0" text-anchor="end">100</text>
+<line class="grid" x1="94" y1="536.0" x2="1072" y2="536.0"/>
+<text class="tick" x="84" y="540.0" text-anchor="end">120</text>
+<line class="grid" x1="94" y1="504.0" x2="1072" y2="504.0"/>
+<text class="tick" x="84" y="508.0" text-anchor="end">140</text>
+<line class="axis" x1="94" y1="728" x2="1072" y2="728"/>
+<line class="grid" x1="159.9" y1="504" x2="159.9" y2="728"/>
+<text class="tick" x="159.9" y="748" text-anchor="middle">5K</text>
+<line class="grid" x1="284.5" y1="504" x2="284.5" y2="728"/>
+<text class="tick" x="284.5" y="748" text-anchor="middle">8K</text>
+<line class="grid" x1="527.4" y1="504" x2="527.4" y2="728"/>
+<text class="tick" x="527.4" y="748" text-anchor="middle">20K</text>
+<line class="grid" x1="818.7" y1="504" x2="818.7" y2="728"/>
+<text class="tick" x="818.7" y="748" text-anchor="middle">60K</text>
+<line class="grid" x1="1002.4" y1="504" x2="1002.4" y2="728"/>
+<text class="tick" x="1002.4" y="748" text-anchor="middle">120K</text>
+<text class="val-sub" x="54" y="492">Stress profile: 120K streams 32,795 experts (107-112 GB from NVMe) while sustaining 1,504-1,522 tok/s prefill &amp; 84-86 tok/s decode</text>
+<path d="M159.9 630.9 L284.5 603.2 L527.4 588.1 L818.7 604.8 L1002.4 593.2" fill="none" stroke="#2F5485" stroke-width="2.8"/>
+<path d="M159.9 587.1 L284.5 587.8 L527.4 569.8 L818.7 603.6 L1002.4 590.6" fill="none" stroke="#256D67" stroke-width="2.8" stroke-dasharray="7 4"/>
+<circle cx="159.9" cy="630.9" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="159.9" cy="587.1" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="159.9" y="564.1" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">88.1</text>
+<text class="val-sub" x="159.9" y="576.1" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 34.6 ms</text>
+<text class="val" x="159.9" y="648.9" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">60.7</text>
+<text class="val-sub" x="159.9" y="660.9" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 46.9 ms</text>
+<circle cx="284.5" cy="603.2" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="284.5" cy="587.8" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="284.5" y="564.8" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">87.6</text>
+<text class="val-sub" x="284.5" y="576.8" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 33.2 ms</text>
+<text class="val" x="284.5" y="621.2" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">78.0</text>
+<text class="val-sub" x="284.5" y="633.2" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 33.1 ms</text>
+<circle cx="527.4" cy="588.1" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="527.4" cy="569.8" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="527.4" y="546.8" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">98.9</text>
+<text class="val-sub" x="527.4" y="558.8" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 33.2 ms</text>
+<text class="val" x="527.4" y="606.1" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">87.4</text>
+<text class="val-sub" x="527.4" y="618.1" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 34.5 ms</text>
+<circle cx="818.7" cy="604.8" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="818.7" cy="603.6" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="818.7" y="580.6" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">77.7</text>
+<text class="val-sub" x="818.7" y="592.6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 32.6 ms</text>
+<text class="val" x="818.7" y="628.6" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">77.0</text>
+<text class="val-sub" x="818.7" y="640.6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 33.2 ms</text>
+<circle cx="1002.4" cy="593.2" r="4.8" fill="#2F5485" stroke="#fff" stroke-width="1.4"/>
+<circle cx="1002.4" cy="590.6" r="4.8" fill="#256D67" stroke="#fff" stroke-width="1.4"/>
+<text class="val" x="1002.4" y="567.6" text-anchor="middle" fill="#256D67" paint-order="stroke" stroke="#fff" stroke-width="3.5">85.9</text>
+<text class="val-sub" x="1002.4" y="579.6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">W · 33.9 ms</text>
+<text class="val" x="1002.4" y="615.6" text-anchor="middle" fill="#2F5485" paint-order="stroke" stroke="#fff" stroke-width="3.5">84.3</text>
+<text class="val-sub" x="1002.4" y="627.6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">C · 35.3 ms</text>
+<text x="44" y="804" class="sub">Note: Log2 X-axis. Cold = first prefill after drop_caches; Warm = full re-read (cold=1, reused=0, zero KV cache reuse) after 25s idle expert settle (DS4_SETTLE_POOL).</text>
+<text x="44" y="825" class="sub">High-uniqueness real codebase stress test (8-gram uniq 0.940-0.979). For 4-mode Turbo speed vs KL quality Pareto, see benchmark-turbo-pareto.svg.</text>
 </svg>

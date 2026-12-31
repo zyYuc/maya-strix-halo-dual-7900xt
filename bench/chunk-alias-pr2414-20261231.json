@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-31",
+  "commit": "e2242689",
+  "rocm": "10.2.0",
+  "pr2414_plus_stability_1v1": {
+    "baseline": "5c7e2934",
+    "candidate": "714462af",
+    "lt_searched": false,
+    "mode": "lossless_decode_3domain_512tok_T0",
+    "weighted_decode_tps_A": 43.93,
+    "weighted_decode_tps_B": 44.20,
+    "weighted_decode_delta_pct": 0.62,
+    "short_prefill_ms_A": 4835.7,
+    "short_prefill_ms_B": 4546.7,
+    "short_prefill_delta_pct": -5.98,
+    "linux_serve_tests": "257/257 PASS"
+  },
+  "chunk_alias_1v1_cold_prefill": {
+    "commit": "9523b1e3",
+    "lt_searched": false,
+    "drop_caches": true,
+    "vram_saved_mib_per_gpu": 632.132,
+    "borrow_slots_before": 17,
+    "borrow_slots_after": 14,
+    "resident_slots_gained_per_gpu": 120,
+    "exact_token_match": "3/3 (first_diff=-1)",
+    "disk_saved_gib": 3.86,
+    "handback_saved_ms": "184-304",
+    "per_prompt": [
+      {"name": "dossier_8k", "pf_ms_delta_pct": -8.20, "first_diff": -1},
+      {"name": "dossier_20k", "pf_ms_delta_pct": -0.58, "first_diff": -1},
+      {"name": "dossier_60k", "pf_ms_delta_pct": -2.35, "first_diff": -1}
+    ],
+    "total_pf_delta_pct": -2.80,
+    "total_saved_s": 2.09
+  },
+  "stop_loss_experiments": {
+    "fuse_ar_post_rocm102": {
+      "weighted_decode_tps_A": 44.43,
+      "weighted_decode_tps_B": 44.01,
+      "delta_pct": -0.95,
+      "decision": "kept_off"
+    },
+    "slab_ar2": {
+      "branch": "exp/slab-ar2-20261231",
+      "commit": "2d362866",
+      "decision": "stopped_deadlock_risk_in_ar2_spin_wait"
+    },
+    "hit_pipe": {
+      "tag": "archive/hit-pipe-20261231",
+      "commit": "009fcb11",
+      "lt_searched": false,
+      "short_512_1536_pf_delta_pct": 4.70,
+      "long_8k_20k_60k_pf_delta_pct": -1.67,
+      "all5_pf_delta_pct": -1.02,
+      "decode_3domain_512tok_delta_pct": -4.79,
+      "decision": "stopped_below_speedup_gate"
+    }
+  }
+}
